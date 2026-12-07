@@ -8,9 +8,9 @@
 #- everywhere it appears in this file
 
 #< envPaths
-epicsEnvSet("PX","lab{BPM:1}")
+epicsEnvSet("PX","BR:BI-A1dev{BPM:1}")
 
-epicsEnvSet("IOCNAME", "lab")
+epicsEnvSet("IOCNAME", "BR:BI-A1dev")
 epicsEnvSet("ALIVELEN", "8000");   # ADC Live length
 epicsEnvSet("TLIVELEN", "8000");   # ADC Live length
 epicsEnvSet("ALEN",500000);        # ADC DMA Length
@@ -23,7 +23,7 @@ zbpm_registerRecordDeviceDriver(pdbbase)
 
 # BPM IP address
 #epicsEnvSet("ZBPM_IP", "10.0.143.153");  #4030
-epicsEnvSet("ZBPM_IP", "10.0.142.124");  #4030
+epicsEnvSet("ZBPM_IP", "10.0.142.207");  #4030
 
 
 ## Load record instances
@@ -45,7 +45,7 @@ dbLoadRecords("../../db/FFT.db", "P=$(IOCNAME), NO=1")
 dbLoadRecords("../../db/lstats.db", "P=$(IOCNAME), NO=1")
 
 #####################################################
-var(PSCDebug, 5)  #5 full debug
+var(PSCDebug, 2)  #5 full debug
 
 #bpm1 Create the PSC
 createPSC("psc1", $(ZBPM_IP), 3000, 0)
@@ -55,12 +55,12 @@ iocInit()
 ## Start any sequence programs
 #seq snczbpm,"user=diag"
 
-dbpf $(PX)Gain:RfAtte-SP 4
-dbpf $(PX)DMA:FALen-SP 5000
-dbpf $(PX)FA:WfmLen-SP 4200
-dbpf $(PX)DMA:TBTLen-SP 9000
-dbpf $(PX)TBT:WfmLen-SP 8200
-dbpf $(PX)DMA:ADCLen-SP 1000
-dbpf $(PX)ADC:WfmLen-SP 300
+#dbpf $(PX)Gain:RfAtte-SP 4
+#dbpf $(PX)DMA:FALen-SP 5000
+#dbpf $(PX)FA:WfmLen-SP 4200
+#dbpf $(PX)DMA:TBTLen-SP 9000
+#dbpf $(PX)TBT:WfmLen-SP 8200
+#dbpf $(PX)DMA:ADCLen-SP 1000
+#dbpf $(PX)ADC:WfmLen-SP 300
 
 
