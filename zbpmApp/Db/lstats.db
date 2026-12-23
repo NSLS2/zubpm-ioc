@@ -1,5 +1,4 @@
 ############# Lstats (MSG ID 101) #########################
-
 record(ai, "$(P){BPM:$(NO)}Rtos-Uptime-I") {
     field(DESC, "RTOS Uptime")
     field(DTYP, "PSC Reg F32")
